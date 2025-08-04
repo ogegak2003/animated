@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8082:80"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=dashboard_system
+      - DB_USER=root
+      - DB_PASSWORD=Kevinod2003
+    volumes:
+      - ./app:/var/www/html
+
+  db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=Kevinod2003
+      - MYSQL_DATABASE=dashboard_system
+    ports:
+      - "3309:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+  db2:
+    image: mariadb:10.11
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Kevinod2003
+      MYSQL_DATABASE: auth_system
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8084:80
+    environment:
+      - PMA_ARBITRARY=1
+
+volumes:
+  mysql_data:
